@@ -132,10 +132,14 @@ return {
 						selected_nodes = { state.tree:get_node() }
 					end
 					vim.cmd("Neotree close")
+					-- files opened together are kept, not previewed
+					local preview_buffers = require("config.preview_buffers")
 					local last_file
 					for _, node in ipairs(selected_nodes) do
 						if node.type == "file" then
-							vim.cmd("badd " .. vim.fn.fnameescape(node.path))
+							local buf = vim.fn.bufadd(node.path)
+							vim.bo[buf].buflisted = true
+							preview_buffers.pin(buf)
 							last_file = node.path
 						end
 					end

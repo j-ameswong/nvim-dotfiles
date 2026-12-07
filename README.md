@@ -12,6 +12,10 @@ computed defaults. Plugins configured through Vim globals or commands have
 their upstream help text instead. These files are references; edit the spec's
 `opts`, `init`, or `config` to change behaviour.
 
+`lua/config/preview_buffers.lua` makes a file opened by navigation a preview
+buffer: opening the next file replaces it. Editing a buffer or pinning it with
+`<leader>bp` keeps it. Bufferline shows previews last in the bar, in italics and with a trailing `*`.
+
 Every spec has `enabled = true,` on the line after its name. `:PluginToggle`
 flips those flags, and warns when disabling a plugin breaks a spec or config
 file that uses it, or when an enabled plugin needs one that is off. Changes
