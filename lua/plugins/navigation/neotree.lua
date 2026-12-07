@@ -99,6 +99,8 @@ return {
 			filesystem = {
 				follow_current_file = { enabled = true },
 				leave_dirs_open = true,
+                group_empty_dirs = true,
+                scan_mode = "deep",
 			},
 			bind_to_cwd = true,
 			window = {
