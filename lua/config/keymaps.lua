@@ -25,8 +25,18 @@ vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Show Code A
 vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Show Line Diagnostics" })
 
 -- Jump to the previous or next error
-vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous Diagnostic" })
-vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Next Diagnostic" })
+local function jump_to_diagnostic(count)
+  return function()
+    vim.diagnostic.jump({
+      count = count,
+      on_jump = function(_, bufnr)
+        vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+      end,
+    })
+  end
+end
+vim.keymap.set("n", "[d", jump_to_diagnostic(-1), { desc = "Previous Diagnostic" })
+vim.keymap.set("n", "]d", jump_to_diagnostic(1), { desc = "Next Diagnostic" })
 
 -- Formatting
 vim.keymap.set("n", "<leader><leader>", "<cmd>Neoformat<CR>")
