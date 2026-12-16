@@ -1,7 +1,8 @@
 # Neovim configuration
 
-`init.lua` sets leaders and loads editor options, diagnostics, language servers,
-keymaps, filetype autocommands, then lazy.nvim. Plugin specs live in
+`init.lua` sets leaders and loads compatibility shims for renamed Neovim
+functions, editor options, diagnostics, language servers, keymaps, filetype
+autocommands, then lazy.nvim. Plugin specs live in
 `lua/plugins/` by purpose: `appearance`, `editing`, `git`, `infrastructure`,
 `language`, and `navigation`. Filetype-local settings live in `ftplugin/`.
 

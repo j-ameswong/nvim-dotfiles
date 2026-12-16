@@ -15,6 +15,7 @@ style: short prose paragraphs, no bullet lists.
 ```
 init.lua                    leaders, then requires lua/config/* in a fixed order
 lua/config/
+  compat.lua                old vim.F names that plugins still call (removed in 0.15)
   options.lua               vim.opt settings
   diagnostics.lua           vim.diagnostic.config
   lsp.lua                   python3_host_prog, native vim.lsp.config servers (solargraph)

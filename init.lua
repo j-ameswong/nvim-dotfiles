@@ -1,6 +1,8 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
+-- first, so the old names exist before anything calls them
+require("config.compat")
 require("config.options")
 require("config.diagnostics")
 require("config.lsp")
