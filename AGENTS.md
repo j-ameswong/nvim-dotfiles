@@ -1,6 +1,6 @@
 # AGENTS.md
 
-A personal Neovim configuration (Neovim 0.12, lazy.nvim, LuaJIT). The repo
+A personal Neovim configuration (Neovim 0.13, lazy.nvim, LuaJIT). The repo
 lives at `~/.config/nvim`, so **every change takes effect the next time
 Neovim starts**, including in the user's own editor. There is no build step
 and no test suite. Verify changes with the headless checks under

@@ -97,11 +97,14 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
   end,
 })
 
-vim.api.nvim_create_autocmd("BufModifiedSet", {
+-- OptionSet leaves args.buf at 0. For 'modified', Neovim makes the changed
+-- buffer current while the callback runs, even if it is in the background.
+vim.api.nvim_create_autocmd("OptionSet", {
   group = group,
-  callback = function(args)
-    if vim.bo[args.buf].modified then
-      M.pin(args.buf)
+  pattern = "modified",
+  callback = function()
+    if vim.bo.modified then
+      M.pin()
     end
   end,
 })
