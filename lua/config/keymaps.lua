@@ -65,6 +65,19 @@ vim.keymap.set("x", "<leader>p", [["_dP]])
 vim.keymap.set("n", "<leader>f", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 
+-- Neovim 0.13 made Q place multicursors. Restore replaying the last recorded
+-- macro, on each line for a linewise selection.
+vim.keymap.set("n", "Q", function()
+  local reg = vim.fn.reg_recorded()
+  return reg == "" and "" or ("@" .. reg)
+end, { expr = true, desc = "Replay last recorded macro" })
+vim.keymap.set("x", "Q", function()
+  if vim.fn.mode() == "V" then
+    return ":normal! @" .. vim.fn.reg_recorded() .. "<CR>"
+  end
+  return "Q"
+end, { expr = true, silent = true, desc = "Replay last recorded macro on each line" })
+
 vim.keymap.set("v", ">", ">gv")
 vim.keymap.set("v", "<", "<gv")
 

@@ -323,7 +323,7 @@ Check for collisions before adding a mapping. Global ones are in
 | `<leader>m`, `<leader>ms` | markview toggle / split (`<leader>m` waits for `timeoutlen`) |
 | `<leader>llt` | llama auto-FIM toggle |
 | other leaders | `e` neo-tree, `u` undotree, `k` hover, `f` substitute word, `x` chmod +x, `y`/`p`/`P` private register, `zig` LspRestart, `<leader><leader>` Neoformat |
-| non-leader overrides | `K` splits the line (**not** hover), `s`/`S` flash (replace substitute), `gd`/`gr` LSP, `<S-h>`/`<S-l>` buffer cycle, `<C-hjkl>` windows, `<A-j>`/`<A-k>` and visual `J`/`K` move lines, `<Esc>` clears search and cancels llama |
+| non-leader overrides | `K` splits the line (**not** hover), `Q` replays the last recorded macro (**not** multicursor, except in a non-linewise visual selection), `s`/`S` flash (replace substitute), `gd`/`gr` LSP, `<S-h>`/`<S-l>` buffer cycle, `<C-hjkl>` windows, `<A-j>`/`<A-k>` and visual `J`/`K` move lines, `<Esc>` clears search and cancels llama |
 
 Give every new mapping a `desc`.
 
